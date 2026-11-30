@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDUSCHOOL AI</title>
+   <style>
+    body {
+        font-family: Arial;
+        background: #eef2ff;
+        text-align: center;
+        padding: 20px;
+    }
+    .container{
+        background: white;
+        max-width: 500px;
+        margin: auto;
+        padding: 20px;
+    border-radius: 15px;
+    }
+    textarea{
+        width: 90px;
+        height: 90px;
+        padding: 10px;
+    }
+    button{
+        background: #2563eb;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+    }
+   </style> 
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 EDUSCHOOL AI</h1>
+        <p>Ton asistance scolaire intelligent</p>
+        <textarea id="question"
+        placeholder="pose ta question ici..."></textarea>
+        <br><br>
+        <button onclick="envoyer()">Envoyer</button>
+        <p id="reponse">les reponses aparaitront ici.</p>
+    </div>
+<script>
+    async function envoyer() {
+        const question= document.getElementById("question").value;const zoneReponse=
+        document.getElementById("reponse");
+        if(!question.trim()){
+            zoneReponse.textContent="Ecris une question !";
+            return;
+        }
+        zoneReponse.textContent="EDUSCHOOL AI réfléchit...";
+        try{
+            const resultat=await
+            fetch("/api/question",{
+                method: "post",
+                headers:{
+                    "content-type":"application/json"
+                },
+                body:
+                JSON.stringify({question})
+            });
+            const donnees=await resultat.json();
+            if (!resultat.ok){
+                throw new
+                Error(donnees.erreur||"Une erreur est survenue.");
+            }
+            zoneReponse.textContent=donnees.reponse;
+        } catch(erreur){
+            zoneReponse.textContent="Erreur :" + erreur.message;
+        }
+    }
+</script>
+    
+</body>
+</html>

@@ -1,0 +1,21 @@
+[build]
+publish = "."
+functions = "netlify/functions"
+
+[[redirects]]
+from = "/api/question"
+to = "/.netlify/functions/question"
+status = 200
+force = true
+
+[[redirects]]
+from = "/assistant"
+to = "/assistant.html"
+status = 200
+force = true
+
+[[redirects]]
+from = "/explique moi la photosynthese"
+to = "/assistant.html"
+status = 200
+force = true

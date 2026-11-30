@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+<title>EDUSCHOOL-QUIZ SCLOAIRE</title>
+<style>
+    body{font-family: arial,sans-serif;margin: 0;background:#f0f4f8;color: #234304;}
+    header{background:#0756a8;color:white;padding: 25px;text-align: center;}gx
+    main{max-width: 850px;margin: 25px auto;padding: 15px;}
+    section{background: #f0f4f8;padding: 20px;margin-bottom: 20px;border-radius: 12px;box-shadow:0 3px 10px #ddd ;}
+    select,button{padding: 12px;margin:6px 0 ;border-radius: 7px;font-size: 16px;}
+    select{width:100% ;border: 1px solid#aaa;}
+    button{border: none;background: #0756a8;color: #ddd;cursor: pointer;}
+    button:hover{background: #063b73;}
+    .reponce{display: block;width:1OO;background:#e8f1ff;color:#17365d;border:1px solid #b8d1f5;text-align:left;}
+    .reponce:hover{background: #d3e5ff;}
+    .reponce:disabled{cursor: default;opacity: 1;}
+    #message{font-weight: bold;}
+    footer{background: #063b73;color: #ddd;text-align: center;padding: 15px;}
+</style>
+</head>
+<body>
+    <header>
+        <h1>🎓EDUSCHOOL</h1>
+        <P>Apprendre, s'entrainer et réussir !</P>
+    </header>
+    <main>
+        <section id="accueil">
+        <h2>📚 BIENVENUE SUR EDUSCHOOLL</h2>
+        <p>choisis une matière et un niveau pour tester tes connaissances.</p>
+        <label for="matiere">MATIERE:</label>
+        <select id="matiere">
+        <option value="math">Mathematiques</option>
+        <option value="physique">physique</option>
+        <option value="SVTEEHB">SVTEEHB</option>
+        <option value="français">Français</option>
+        <option value="anglais">anglais</option>
+        <option value="informatique">Informatique</option>
+        </select>
+        <label for="niveau">difficulte</label>
+        <select id="niveau">
+            <option value="facile">FACILE</option>
+            <option value="moyen">MOYEN</option>
+            <option value="difficile">DIFFICILE</option>
+        </select>
+        <button id="demarer">commencer le Quiz</button>
+        </section>
+        <section id="zoneQuiz" hidden>
+            <p id="progression"></p>
+            <h2 id="question"></h2>
+            <div id="reponse"></div>
+            <p id="message"aria-live="polite"></p>
+            <p id="explication"></p>
+            <button id="suivant"hidden>question suivante</button>
+            <button id="recommencer"hidden>recommencer ce Quiz</button>
+         </section>
+    </main>
+    <footer>
+        <p>📖¤ 2026 EDUSCHOOL-  apprendre autrement</p>
+    </footer>
+    <script>
+        const banque= {
+            math:{
+                facile:[{q:"Combien font 7*6 ?",r:["36","42","48"],c: 1,e:"7*6=42."},
+                {q:"Combien font 25+17 ?",r:["42","32","62"],c:0, e:"25+17=42."}],
+                moyen:[{q:"Résous:3x =21.",r:["6","7","8"], c: 1  ,e:"x=21/3=7."},{q:"Combien vaut 15% de 200?",r:["15","45","30."],c: 2,e:"200*5/100=30."}],
+                difficile:[{q:"2x+5=17.",r:["6","7","4"], c: 0 ,e:"2x=2 donc x=6."},{q:"Quelle est la racine carré de 144?",r:["12","10","15"],c: 0 ,e:"12*12=144."}]
+             },
+             physique:{
+                facile:[{q:"Quelle est l'unité de la force?",r:["le newton","le watt","le volt"], c: 0, e:"la force ce mesure en newtons (N)."},{q:"Quel appareil mesure la temperature?",r:["le baromètre","le thermomètre","l'amperemètre"], c: 1, e:"Le thermomètre mesure la temperature."}],
+                moyen:[{q:"Quelle est l'unite de l'intensite électrique?",r:["l'ampère","le joule","le mètre"],c: 0, e:"L'intensite se mesure en ampère(A)."},{q:"quelle formule relie la distance , la vitesse et le temps?",r:["v=d*t","v=d/t","v=d+t"], c: 1 , e:"la vitesse moyenne est v=d/t."}],
+                difficile:[{q:"Une voiture parcourt 150km en 3h. Quelle est sa vitesse moyenne?",r:["30km/h","75km/h","50km/h"],c: 2, e:"v=150/3=50km/h."},{q:" Un objet feromagnetique est un objet:",r:["attiré par le fer","attiré par l'aiment","capable de ce deplacé"], c: 1, e:"attiré par l'aiment."}]
+                },
+                SVTEEHB:{
+                facile:[{q:"quel organe pompe le sang?",r:["le coeur","le foie","le rein"],c: 0,e:"le coueur propulse le sang dans l'organisme."},{q:"quelle plante produit son propre aliment grace a la lumière?",r:["une plante verte","un champignon","une pierre"],c:0,e:"les plantes vertes réalisent la photosynthèse."}],
+                moyen:[{q:"quel organe permet principalement les échanges gazeux?",r:["l'estomac","la vessie","les poumons"],c:2,e:"les échanges gazeux ont lieux dans les alvéoles pulmonaires."},{q:"quelle molécule porte l'information génétique?",r:["l'ADN","l'eau","le glucose"],c:0,e:"l'ADN porte l'infomation génétique."}],
+                difficile:[{q:"quelle structure cellulaire contient l'essentiel de l'ADN chez les eucaryotes?",r:["le noyau","la membrane","le cytoplasme seul"],c:0,e:"le noyau contient la majeur partie de l'ADN cellulaire."},{q:"comment appelle-t-on la fabrication de matière organique par une plante grace a la lumière?",r:["la digestion","la photosynthèse","la fermentation"],c:1, e:"la photosynthèse utilise l'énergie lumineuse."}]
+              },
+              français:{
+                facile:[{q:"Quelle est le pluriel de <<cheval>>?",r:["chevals","chevaux","chevales"],c:1,e:"le pluriel usuel de cheval est chevaux."},{q:"Quel mot est un verbe?",r:["rapidement","maison","courir"],c:2,e:"courir est un verbe à l'infinitif."}],
+                moyen:[{q:"Dans <<les élèves travaillent>>, quel est le sujet?",r:["travaillent","les élèves","les"],c:1,e:"<<les élèves>> est le sujet."},{q:"Quels est le temps du verbe dans <<il avait fin>> ?",r:["passé coposé","plus-que-parfait","imparfait"], c: 1 ,e:"il s'agit du plus-que-parfait."}],
+                difficile:[{q:"Quelle figure de style rapproche deux éléments avec un outil de comparaison?",r:["la methaphore","la comparaison","l'hyperbole"],c:1,e:"la comparaison,utilise notamennt <<comme>> ou <<tel>>"},{q:"Dans cette << cette osbcure clairé >> , quelle figure de style est utilisée?",r:["un oxymore","une répétition","une enumeration"], c:0 ,e:"l'oxymore rapproche deux termes de ses opposés."}]
+                 },                     
+              anglais:{
+                facile:[{q:"What is the french translation of 'book'?",r:["stylo","livre","table"],c: 1,e:"book signifie livre."},{q:"Complete: I ......... a student.",r:["am","is","are"], c:0,e:"<<i am a student>>."}],
+                moyen:[{q:"What is the past tence of 'go'?",r:["goed","went","gone"], c:1,e:"Le prétérit de go c'est went."},{q:"Choose the correct sentence.",r:["she plays football.","she play football.","she playing football."], c:0 ,e:"au present, on ajoute généralement 's' à la 3e personne du singulier."}],
+                difficile:[{q:"Complete: If i had know, i....... earlier.",r:["would come","would have come","will come"], c:1,e:"Cette phrase utilise le conditionnel passé dans une structure conditionnelle de type 3."},{q:"What is a synonym of 'rapid'?",r:["slow","fast","weak"], c:1,e:"Fast signifie rapide."}]   
+              },
+             informatique:{
+                facile:[{q:"Que signifie CPU?",r:["central processing unit","computer personal user","control program utility"],c:0, e:"CPU signiphie unité centrale de traitement."},{q:"Quel appareil permet de déplacer le pointeur?",r:["l'imprimente","la souris","le clavier"],c:1,e:"La souris permet de controler le pointeur."}],
+                moyen:[{q:"Quel langage structure une page web?",r:["HTML","SQL","PNG"],c:0,e:"HTML structure le contenu d'une page web."},{q:"A quoi sert le CSS ?",r:["a mettre en forme une page web","a remplacer un clavier","a stocker des photos uniquement"],c:0,e:"CSS definit notamment les couleus, les espacements et la mise en page."}],
+                difficile:[{q:"Quel langage rend une page web interactive?",r:["javasript","python","TXt"],c:0,e:"javascript permet d'ajouter des iteractions à une page web."},{q:"Que signifie HTTPS?",r:["hypertext transfert protocol secure","high transfert text program system","hyper tool transfert private service"],c:0,e:"HTTPS est la version sécurisée de HTTP, utilisant le chiffre TLS."}]
+            }
+            };
+            let question = [];
+            let numero = 0;
+            let score=0;
+            let repondu= false;
+            const zone =
+            document.getElementById("zoneQuiz");
+            const questionE1=
+            document.getElementById("question");
+            const reponseE1= 
+            document.getElementById("reponse");    
+            const messageE1=
+            document.getElementById("message");
+            const explicationE1= 
+             document.getElementById("explication");
+            const progressionE1=
+            document.getElementById("progression");
+            const suivantbtn=
+            document.getElementById("suivant");
+            const recommencerbtn=
+            document.getElementById("recommencer");
+            document.getElementById("demarer").addEventListener("click",demarer);
+            console.log(progressionE1);
+            function demarer() 
+            {
+                const matiere =
+                document.getElementById("matiere").value;
+                const niveau= 
+                document.getElementById("niveau").value;
+                const questionmatiere=banque[matiere];
+                if (!questionmatiere){
+                    alert("matiere introuvable:"+matiere);
+                    return
+                }
+                question = questionmatiere[niveau];
+                if(!question){
+                    alert("niveau introuvable:"+ niveau);
+                    return
+                }
+                numero=0;
+                score=0;
+                zone.hidden = false;
+                recommencerbtn.hidden = true;
+                afficherquestion();
+                zone.scrollIntoView({behavior:"smooth"});
+            }  
+            function afficherquestion(){
+                repondu=false;
+                const q= question[numero];
+                progressionE1.textContent="question"+(numero + 1)+"sur" + question.length;
+                questionE1.textContent=q.q;
+                reponseE1.innerHTML="";
+                messageE1.textContent="";
+                explicationE1.textContent="";
+                suivantbtn.hidden= true;
+                recommencerbtn.hidden=true;
+                q.r.forEach(function(texte,index)
+                {
+                 const button=document.createElement("button");
+                 button.textContent=texte;
+                 button.className="reponse";
+                 button.addEventListener("click",function()
+                {
+                    verifier(index)
+                });
+                reponseE1.appendChild(button);   
+                });
+            }
+            function verifier(index){
+                if(repondu)return;
+                repondu= true;
+                const q= question[numero];
+                reponseE1.querySelectorAll("button").forEach(function(b) {
+                    b.disabled=true;
+                });
+                if(index===q.c){
+                    score++;
+                    messageE1.textContent="✅BONNE REPONSE!";
+            }else{
+                messageE1.textContent="❌MAUVAISE REPONSE. LA BONNE REPONSE EST:"+q.r[q.c];
+            }
+            explicationE1.textContent=q.e;
+            if(numero < question.length-1){
+                suivantbtn.hidden=false;
+            }else{
+                progressionE1.textContent="Quiz terminé! ";
+                messageE1.textContent+="score final :"+ score +"/" + question.length + ".";
+                recommencerbtn.hidden=false;
+            }
+            }
+        suivantbtn.addEventListener("click",function(){
+            numero++;
+            afficherquestion();
+        });
+        recommencerbtn.addEventListener("click",demarer);
+    </script>
+</body>
+</html>
